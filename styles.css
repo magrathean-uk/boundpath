@@ -1,0 +1,176 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1915;
+  --paper: #f4f0e6;
+  --card: #fffdf8;
+  --line: #d9d0c1;
+  --pine: #0e3b34;
+  --copper: #6b3a16;
+  --quiet: #5c564c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 18px/1.5 "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.mast, main, footer { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+
+.mast { padding: 40px 0 8px; }
+
+.mark {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+h1 { margin: 8px 0; font-size: 2.4rem; line-height: 1.1; }
+
+h2 { margin: 0 0 8px; font-size: 1.4rem; }
+
+h3 { margin: 16px 0 4px; font-size: 1.05rem; }
+
+.lede, footer p { color: var(--quiet); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+}
+
+label { display: block; margin: 10px 0; font-family: system-ui, sans-serif; font-size: 14px; }
+
+input, select, button {
+  font: 16px/1.3 system-ui, sans-serif;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+}
+
+button {
+  margin: 8px 8px 0 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pine);
+  color: white;
+  cursor: pointer;
+}
+
+button[type="button"].assistant-decline,
+.assistant-review .assistant-decline {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+.button-row { display: flex; flex-wrap: wrap; }
+
+blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--copper);
+  background: #f7f1e4;
+  white-space: pre-wrap;
+}
+
+.scroll {
+  max-height: 240px;
+  overflow: auto;
+  padding: 12px;
+  background: #f7f4ee;
+  border-radius: 8px;
+  font: 12px/1.45 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.checksum code { font: 13px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+
+#draft-error, #notice-error { color: var(--copper); min-height: 1.2em; }
+
+footer { padding: 8px 0 40px; font-size: 15px; }
+
+.assistant { margin-top: 8px; }
+
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1c1915;
+  --ns-primary: #0e3b34;
+  --ns-accent: #6b3a16;
+  --ns-border: #d9d0c1;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4f0e6;
+  --ns-muted: #5c564c;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  h1 { font-size: 2rem; }
+  .desk-grid, .assistant-panels { grid-template-columns: 1fr; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}

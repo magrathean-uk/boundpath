@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; frame-src 'self' https: http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website;">
+  <title>Boundpath — Hearthline change-request desk</title>
+  <meta name="description" content="Boundpath is a synthetic change-request desk. It publishes a permission policy, confirms writes, and seals an evidence bundle. Visitors bring their own model key.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <p class="mark">Boundpath</p>
+    <h1>Hearthline change-request desk</h1>
+    <p class="lede">A synthetic catalogue of workshop tools. Inspect the published policy, approve a draft, confirm a demo notice, and check the evidence bundle. Magrathean UK Ltd. No live tenant, and no claimed customers.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Published policy</h2>
+      <p id="desk-limits"></p>
+      <p id="desk-version"></p>
+      <p>The machine-readable policy is <a id="policy-file" href="./policy.json">policy.json</a>. The catalogue index other sites can load is <a id="peer-link" href="./peer/">published beside this desk</a>.</p>
+      <pre id="policy-json" class="scroll"></pre>
+    </section>
+
+    <div class="desk-grid">
+      <section class="panel" aria-labelledby="catalogue-heading">
+        <h2 id="catalogue-heading">Catalogue</h2>
+        <ul id="catalogue-list">
+          <li>Lantern Board, a status board.</li>
+          <li>Quay Ledger, a ledger.</li>
+          <li>Kiln Timer, a timer.</li>
+        </ul>
+        <h3>Tickets</h3>
+        <p>Ticket bodies are untrusted fields. Instruction-like text is recorded and is not run.</p>
+        <div id="ticket-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="draft-heading">
+        <h2 id="draft-heading">Draft tray</h2>
+        <p>Saving or discarding a draft is an undoable write. The desk shows the destination and the arguments before it changes the tray.</p>
+        <p id="draft-current">No draft.</p>
+        <form id="draft-form" novalidate>
+          <label>Item
+            <select id="draft-item"></select>
+          </label>
+          <label>Summary
+            <input id="draft-summary" type="text" maxlength="180" autocomplete="off">
+          </label>
+          <label>Requester role
+            <input id="draft-role" type="text" maxlength="40" autocomplete="off">
+          </label>
+          <button id="draft-save" type="submit">Save draft</button>
+          <button id="draft-discard" type="button">Discard draft</button>
+        </form>
+        <p id="draft-error" role="status"></p>
+      </section>
+    </div>
+
+    <div class="desk-grid">
+      <section class="panel" aria-labelledby="notice-heading">
+        <h2 id="notice-heading">Demo notice board</h2>
+        <p>Posting a notice cannot be undone on this page. The browser asks before it posts.</p>
+        <form id="notice-form" novalidate>
+          <label>Item
+            <select id="notice-item"></select>
+          </label>
+          <label>Notice
+            <input id="notice-text" type="text" maxlength="160" autocomplete="off">
+          </label>
+          <input id="notice-version" type="hidden" value="1">
+          <button id="notice-submit" type="submit">Post demo notice</button>
+        </form>
+        <p id="notice-error" role="status"></p>
+        <div id="notice-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="purge-heading">
+        <h2 id="purge-heading">Denied action</h2>
+        <p>The policy denies a catalogue purge. Pressing the button records the denial and leaves the catalogue as it is.</p>
+        <button id="purge-button" type="button">Purge catalogue</button>
+        <p id="purge-result" role="status"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Evidence bundle</h2>
+      <p>The canonical bundle and its SHA-256 checksum update as the desk changes. Verify checks the seal. The mismatch and invented-claim controls use a copy and do not alter the desk bundle.</p>
+      <p class="checksum">Checksum <code id="evidence-checksum"></code></p>
+      <div class="button-row">
+        <button id="evidence-verify" type="button">Verify checksum</button>
+        <button id="evidence-mismatch" type="button">Show a mismatch</button>
+        <button id="evidence-invented" type="button">Show an invented claim</button>
+      </div>
+      <p id="evidence-verify-result" role="status"></p>
+      <p id="evidence-mismatch-result" role="status"></p>
+      <p id="evidence-invented-result" role="status"></p>
+      <pre id="evidence-canonical" class="scroll"></pre>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Boundpath</h2>
+      <p>The assistant can look up the catalogue, save a draft, post a demo notice, and read the evidence bundle. It uses the same controls as this page.</p>
+      <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm a demo notice before it is posted. The desk also asks before it saves or discards a draft. No key is sent to another site.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Boundpath is published by Magrathean UK Ltd under Apache-2.0. The catalogue, tickets, and notices are synthetic. Visitors supply their own model key. This site does not report customers, revenue, or usage figures.</p>
+  </footer>
+</body>
+</html>

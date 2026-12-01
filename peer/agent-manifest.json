@@ -1,0 +1,66 @@
+{
+  "brand": "Hearthline catalogue index",
+  "networks": [
+    {
+      "name": "catalogue_index",
+      "front_man": "index_clerk",
+      "hocon": "./catalogue_index.network.json",
+      "description": "Names the kinds of tools in the synthetic Hearthline catalogue and points callers to the Boundpath desk for item facts.",
+      "tags": [
+        "agentified-website",
+        "catalogue"
+      ],
+      "sample_queries": [
+        "What kinds of tools does the Hearthline catalogue cover?",
+        "What is the status of the kiln timer?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This index calls no other origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "catalogue_index",
+    "front_man": "index_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e3b34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "catalogue_index",
+        "front_man": "index_clerk",
+        "aliases": [
+          "catalogue_index",
+          "index_clerk"
+        ],
+        "url": "catalogue_index"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "boundpath",
+  "private": true,
+  "description": "Boundpath change-request desk, a static open agentic website.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

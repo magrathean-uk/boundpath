@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "boundpath_desk",
+      "front_man": "desk_clerk",
+      "aliases": [
+        "boundpath_desk",
+        "desk_clerk"
+      ],
+      "url": "boundpath_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
