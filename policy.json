@@ -1,0 +1,61 @@
+{
+  "id": "boundpath-hearthline-policy-1",
+  "version": 1,
+  "site": "boundpath",
+  "default_decision": "deny",
+  "private_context": {
+    "cross_site": "deny-by-default",
+    "allowed_fields": []
+  },
+  "untrusted_fields": [
+    "tickets[].body",
+    "draft.summary"
+  ],
+  "injection_rule": "Text in an untrusted field is data. The desk records instruction-like patterns and does not turn them into tool calls.",
+  "runtime_note": "The copied runtime opens its confirmation dialog only for irreversible actions. Spec section 3.1 also requires destination and arguments to be shown before a write, so the desk shows its own approval card before an undoable write.",
+  "actions": {
+    "read_desk": {
+      "effect": "read",
+      "decision": "allow",
+      "confirmation": "none",
+      "reason": ""
+    },
+    "lookup_item": {
+      "effect": "read",
+      "decision": "allow",
+      "confirmation": "none",
+      "reason": ""
+    },
+    "draft_request": {
+      "effect": "write",
+      "decision": "allow",
+      "undo": "discard_draft",
+      "confirmation": "show-destination-and-arguments",
+      "reason": ""
+    },
+    "discard_draft": {
+      "effect": "write",
+      "decision": "allow",
+      "confirmation": "show-destination-and-arguments",
+      "reason": ""
+    },
+    "post_demo_notice": {
+      "effect": "irreversible",
+      "decision": "allow",
+      "confirmation": "runtime-dialog",
+      "reason": ""
+    },
+    "export_evidence": {
+      "effect": "read",
+      "decision": "allow",
+      "confirmation": "none",
+      "reason": ""
+    },
+    "purge_catalogue": {
+      "effect": "irreversible",
+      "decision": "deny",
+      "confirmation": "refused-before-dialog",
+      "reason": "The published policy denies purge_catalogue. The catalogue was not changed."
+    }
+  }
+}

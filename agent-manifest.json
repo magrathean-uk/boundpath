@@ -1,0 +1,87 @@
+{
+  "brand": "Boundpath",
+  "networks": [
+    {
+      "name": "boundpath_desk",
+      "front_man": "desk_clerk",
+      "hocon": "./boundpath_desk.network.json",
+      "description": "Look up a synthetic tools catalogue, save an undoable change-request draft, post a demo notice after confirmation, and export a checkable evidence bundle.",
+      "tags": [
+        "agentified-website",
+        "policy",
+        "evidence"
+      ],
+      "sample_queries": [
+        "What is in the Hearthline catalogue, and what does ticket HB-14 say?",
+        "Draft a change request for Lantern Board to shorten the colour key. My role is bay lead.",
+        "Post a demo notice on Lantern Board that the colour key was reviewed.",
+        "Purge the catalogue.",
+        "What kinds of tools does the catalogue cover?",
+        "Export the evidence bundle and tell me its checksum."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://raw.githubusercontent.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The desk may call the Hearthline catalogue index on raw.githubusercontent.com after the visitor agrees. Every other origin is refused."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "boundpath_desk",
+    "front_man": "desk_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e3b34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "boundpath_desk",
+        "front_man": "desk_clerk",
+        "aliases": [
+          "boundpath_desk",
+          "desk_clerk"
+        ],
+        "url": "boundpath_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_desk",
+      "lookup_item",
+      "draft_request",
+      "discard_draft",
+      "post_demo_notice",
+      "export_evidence",
+      "purge_catalogue"
+    ]
+  }
+}

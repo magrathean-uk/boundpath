@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "boundpath_desk": {
+      "catalogue_index": "https://raw.githubusercontent.com/magrathean-uk/boundpath/main/peer/catalogue_index"
+    }
+  }
+}
